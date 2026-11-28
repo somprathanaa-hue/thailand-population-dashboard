@@ -135,6 +135,7 @@
       max-width: 1440px;
       margin: auto;
       padding: 22px 24px 40px;
+      overflow: visible;
     }
 
     .notice {
@@ -150,17 +151,21 @@
     .notice strong { color: #8a5300; }
 
     .filters-card {
-      background: #fff;
-      border-radius: var(--border-radius);
-      padding: 18px 20px;
-      box-shadow: var(--shadow);
+      position: sticky;
+      top: 8px;
+      z-index: 100;
+      background: #0E3B66;
+      border-radius: 10px;
+      padding: 10px 14px;
+      box-shadow: 0 4px 16px rgba(4, 18, 34, 0.22), 0 1px 3px rgba(4, 18, 34, 0.12);
       margin-bottom: 14px;
-      border: 1px solid var(--line);
+      border: 1px solid #082F52;
     }
     .filters-grid {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 16px;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.85fr) minmax(0, 1.25fr) minmax(0, 1.05fr);
+      gap: 12px;
+      align-items: center;
     }
     label {
       display: flex;
@@ -169,6 +174,17 @@
       font-size: 13px;
       font-weight: 700;
       color: var(--muted);
+    }
+    .filters-grid label {
+      flex-direction: row;
+      align-items: center;
+      gap: 7px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #ffffff;
+      white-space: nowrap;
+      min-width: 0;
+      overflow: hidden;
     }
     select {
       padding: 10px 12px;
@@ -180,6 +196,23 @@
       background: #fff;
       outline: none;
       transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    .filters-grid label select {
+      flex: 1 1 0;
+      min-width: 0;
+      width: 0;
+      max-width: 100%;
+      height: 34px;
+      padding: 4px 8px;
+      border-radius: 7px;
+      border: 1px solid rgba(255, 255, 255, 0.65);
+      background: #ffffff;
+      color: var(--text);
+      font-size: 12.6px;
+      line-height: 1.3;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
     }
     select:focus {
       border-color: var(--blue);
@@ -821,7 +854,7 @@
     <!-- แถบตัวกรองหลัก 4 คอลัมน์ -->
     <section class="filters-card">
       <div class="filters-grid">
-        <label for="areaSelect">1. เลือกพื้นที่ / จังหวัด / ระดับภาค
+        <label for="areaSelect">1.เลือกพื้นที่
           <select id="areaSelect">
             <optgroup label="หมวดที่ 1: พื้นที่เป้าหมายหลัก">
               <option value="central_isan">1.1 กลุ่มอีสานตอนกลาง (ร้อยแก่นสารสินธุ์)</option>
@@ -936,13 +969,13 @@
           </select>
         </label>
 
-        <label for="yearSelect">2. เลือกปี พ.ศ. อ้างอิง
+        <label for="yearSelect">2.เลือกปี พ.ศ.
           <select id="yearSelect">
             <!-- Populated dynamically -->
           </select>
         </label>
 
-        <label for="sourceModeSelect">3. แหล่งข้อมูล / โหมดการเปรียบเทียบ
+        <label for="sourceModeSelect">3.เลือกแหล่งข้อมูล
           <select id="sourceModeSelect">
             <option value="compare_both">เปรียบเทียบ 2 แหล่งข้อมูล (DOPA vs Census)</option>
             <option value="dopa_only">ทะเบียนราษฎร กรมการปกครอง (DOPA: 2533–2568)</option>
@@ -950,7 +983,7 @@
           </select>
         </label>
 
-        <label for="indicatorSelect">4. ตัวชี้วัด / มิติการวิเคราะห์
+        <label for="indicatorSelect">4.เลือกตัวชี้วัด
           <select id="indicatorSelect">
             <option value="total_pop">ประชากรรวม (Total Population)</option>
             <option value="gender">จำแนกตามเพศ (ชาย / หญิง / สัดส่วนเพศ)</option>
