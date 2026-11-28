@@ -2983,11 +2983,11 @@
       const innerEl = document.getElementById("allProvChartInner");
 
       // Muted Tone Palette specifically harmonized with dashboard theme
-      const BASE_DOPA = "#B6C7DA";
-      const BASE_CENSUS = "#D7DDE6";
+      const BASE_DOPA = "#7C98B8";
+      const BASE_CENSUS = "#A6B2C2";
       const HI_DOPA = "#3A618F";     // Rich Muted Navy-Blue
       const HI_CENSUS = "#B5725C";   // Warm Muted Terracotta
-      const BASE_SINGLE = "#B6C7DA";
+      const BASE_SINGLE = "#7C98B8";
       const HI_SINGLE = "#3A618F";
 
       const isCompareBoth = currentSourceMode === "compare_both";
@@ -3162,7 +3162,7 @@
             label: ds1Label,
             data: rows.map(r => r.v1),
             backgroundColor: rows.map(r => selectedAllProvCodes.has(r.prov.code) ? HI_DOPA : BASE_DOPA),
-            borderColor: rows.map(r => selectedAllProvCodes.has(r.prov.code) ? "#29486d" : "#9db3c9"),
+            borderColor: rows.map(r => selectedAllProvCodes.has(r.prov.code) ? "#29486d" : "#6683A4"),
             borderWidth: rows.map(r => selectedAllProvCodes.has(r.prov.code) ? 1.5 : 0.6),
             borderRadius: 3,
             barPercentage: 0.9,
@@ -3172,7 +3172,7 @@
             label: ds2Label,
             data: rows.map(r => r.v2),
             backgroundColor: rows.map(r => selectedAllProvCodes.has(r.prov.code) ? HI_CENSUS : BASE_CENSUS),
-            borderColor: rows.map(r => selectedAllProvCodes.has(r.prov.code) ? "#8f5440" : "#bfc8d4"),
+            borderColor: rows.map(r => selectedAllProvCodes.has(r.prov.code) ? "#8f5440" : "#8E9CAE"),
             borderWidth: rows.map(r => selectedAllProvCodes.has(r.prov.code) ? 1.5 : 0.6),
             borderRadius: 3,
             barPercentage: 0.9,
@@ -3185,7 +3185,7 @@
             label: ds1Label,
             data: rows.map(r => r.v1),
             backgroundColor: rows.map(r => selectedAllProvCodes.has(r.prov.code) ? HI_SINGLE : BASE_SINGLE),
-            borderColor: rows.map(r => selectedAllProvCodes.has(r.prov.code) ? "#29486d" : "#9db3c9"),
+            borderColor: rows.map(r => selectedAllProvCodes.has(r.prov.code) ? "#29486d" : "#6683A4"),
             borderWidth: rows.map(r => selectedAllProvCodes.has(r.prov.code) ? 1.5 : 0.6),
             borderRadius: 4,
             barPercentage: 0.78,
